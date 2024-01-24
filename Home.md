@@ -7,10 +7,8 @@
 ```
 45/46
 	variable name
-ac
-	low byte, addr of next variable desc checked, (2d) points to the start
-xr
-	high byte, addr of next variable desc checked
+(ac/xr)
+	pointer to next variable desc checked, (low/high byte), (2d) points to the start of vartab
 yr
 	0
 ```
@@ -20,14 +18,14 @@ jsr b0ef
 ```
 (47)
 	address to the data low byte of variable desc
-ax/yr
-	low/high byte, see (47)
+(ac/yr)
+	same as (47)
 ```
 
 ### Create variable, NOTFNS
 
 ```
-45/6
+45/46
 	variable name
 ```
 ```
@@ -36,8 +34,8 @@ jsr b11d
 ```
 (47)
 	address to the data low byte of variable desc
-ac/yr
-	low/high byte, see (47)
+(ac/yr)
+	same as (47)
 ```
 
 ## Strings
