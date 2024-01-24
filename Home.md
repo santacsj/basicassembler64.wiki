@@ -41,14 +41,14 @@ jsr b11d
 
 ## Temporary string descriptors
 
-```
 19 - 21
-	three temporary string descriptors
+: three temporary string descriptors
+
 (16)
-	next available, 1 byte zero page pointer
+: next available, 1 byte zero page pointer
+
 (17)
-	last active, 1 byte zero page pointer, $16 when (16) is $19
-```
+: last active, 1 byte zero page pointer, $16 when (16) is $19
 
 ### Allocate temporary string descriptor
 ```
