@@ -38,34 +38,38 @@ jsr b11d
 	same as (47)
 ```
 
+
+## Temporary string descriptors
+
+```
+19 - 21
+	three temporary string descriptors
+(16)
+	next available, 1 byte zero page pointer
+(17)
+	last active, 1 byte zero page pointer, $16 when (16) is $19
+```
+
+### Allocate temp string descriptor
+```
+jsr b4ca
+```
+
+### Deallocate temporary string descriptor
+```
+jsr b6db
+```
+
 ## Strings
 
 ### Print zero terminated string, STROUT
 
 ```
-ac
- 	string address, low byte
-yr
-	string address, high byte
+(ac/yr)
+ 	pointer to a zero terminated string
 ```
 ```
 jsr ab1e
-```
-
-### Temporary string descriptors
-
-```
-	19 - 21 - 3 string descriptors
-	(16) - next available
-	(17) - last active, $16 if first is the next available i.e. (16) is 19
-```
-allocate temp string descriptor
-```
-jsr b4ca
-```
-deallocate temporary string descriptor
-```
-jsr b6db
 ```
 
 ### Allocate and assign string, LET
