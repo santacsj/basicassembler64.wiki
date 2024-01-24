@@ -2,7 +2,6 @@
 
 ## Variables
 
----
 ### Locate or create variable, PTRGET
 
 ```
@@ -25,7 +24,6 @@ ax/yr
 	low/high byte, see (47)
 ```
 
----
 ### Create new variable descriptor, NOTFNS
 
 ```
@@ -44,7 +42,6 @@ ac/yr
 
 ## Strings
 
----
 ### Print zero terminated string, STROUT
 
 ```
@@ -56,7 +53,7 @@ yr
 ```
 jsr ab1e
 ```
----
+
 ### Temporary string descriptors
 
 ```
@@ -73,7 +70,6 @@ deallocate temporary string descriptor
 jsr b6db
 ```
 
----
 ### Allocate and assign string, LET
 	- allocate space for string pointed by (64) in active string area
 	- copy string pointed by (64) to active string area
@@ -93,7 +89,8 @@ jsr aa52
 Note:
 calls $b6db to deallocate a tmp string desc
 
----
+## Arrays
+
 ### Create array
 
 ```
@@ -136,8 +133,6 @@ Note:
 	push the return address on the stack before the dimensions
 	and jmp to the routine. e.g. to RTS to C00F push C0, then 0E (0F - 1)
 
-
----
 ### Locate or create array, step 17, create array
 
 ```
@@ -170,7 +165,7 @@ Note:
 		$ff if string
 		$00 if numberic
 
----
+
 ### Locate or create array, step 17, locate existing array and address data element
 
 ```
