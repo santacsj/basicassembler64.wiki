@@ -50,7 +50,7 @@ jsr b11d
 	last active, 1 byte zero page pointer, $16 when (16) is $19
 ```
 
-### Allocate temp string descriptor
+### Allocate temporary string descriptor
 ```
 jsr b4ca
 ```
