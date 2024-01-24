@@ -24,7 +24,7 @@ ax/yr
 	low/high byte, see (47)
 ```
 
-### Create new variable descriptor, NOTFNS
+### Create variable, NOTFNS
 
 ```
 45/6
@@ -71,10 +71,11 @@ jsr b6db
 ```
 
 ### Allocate and assign string, LET
-	- allocate space for string pointed by (64) in active string area
-	- copy string pointed by (64) to active string area
-	- deallocate 1 temporary string descriptor
-	- set string descriptor pointed by (49)
+
+* allocate space for string pointed by (64) in active string area
+* copy string pointed by (64) to active string area
+* deallocate 1 temporary string descriptor
+* set string descriptor pointed by (49)
 
 ```
 (64)
