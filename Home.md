@@ -1,17 +1,6 @@
 # BASIC Calls
 
----
-### Print zero terminated string, STROUT
-
-```
-ac
- 	string address, low byte
-yr
-	string address, high byte
-```
-```
-jsr ab1e
-```
+## Variables
 
 ---
 ### Locate or create variable, PTRGET
@@ -53,6 +42,20 @@ ac/yr
 	low/high byte, see (47)
 ```
 
+## Strings
+
+---
+### Print zero terminated string, STROUT
+
+```
+ac
+ 	string address, low byte
+yr
+	string address, high byte
+```
+```
+jsr ab1e
+```
 ---
 ### Temporary string descriptors
 
