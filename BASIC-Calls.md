@@ -1,5 +1,3 @@
-# BASIC Calls
-
 ## Variables
 
 ### Locate or create variable, PTRGET
