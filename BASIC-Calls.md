@@ -104,15 +104,13 @@ on the stack before the dimensions and jmp to the routine. e.g. to RTS to C00F p
 	$40, bit 6 set for explicit array creation aka DIM
 	$00, bit 6 clear for implicit array creation
 (5f)
-	pointer to start of memory area for array descriptor,
-        this should be equal to (31), the end of arraytab, when creating new
+	pointer to start of memory area for array descriptors,
+        should be equal to (31), the pointer to end of arraytab, when creating new
 stack
 	00 high byte of RTS address
 	00 low byte of RTS address - 1
 	00 high byte of first dimension
 	00 low byte of first dimension
-	00 high byte of RTS address
-	00 low byte - 1 of RTS address
 	...
 	00 high byte of last dimension
 	00 low byte of last dimension
@@ -132,7 +130,7 @@ branch or jmp b261
 ### Locate or create array, step 17, create array
 
 ```
-45/6
+45/64
 	variable name
 0b
 	number of dimensions
@@ -146,21 +144,20 @@ stack for array of (1, 3, 5):
 	03
 	00
 	05
-	40 see ora of 0e and 0c, store to 0e and store value of 0e ANDed with $7f to 0c
-	00 see 0d, store to 0d
---> sp
-```
-```
-jmp b20e
-```
-Note:
+	40 see ora of 0e and 0c, stores it to 0e and the value of 0e ANDed with $7f to 0c
+	00 see 0d, stores it to 0d
+    --> sp
+
 	ora of 0c and 0e
 		$40, bit 6 set for DIM
 		$00, bit 6 clear for implicit (size of 11)
 	0d
 		$ff if string
 		$00 if numberic
-
+```
+```
+jmp b20e
+```
 
 ### Locate or create array, step 17, locate existing array and address data element
 
