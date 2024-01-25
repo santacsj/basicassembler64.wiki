@@ -162,7 +162,7 @@ jmp b20e
 ### Locate or create array, step 17, locate existing array and address data element
 
 ```
-45/6
+45/64
 	variable name
 0b
 	number of dimensions
@@ -178,22 +178,20 @@ stack for array of (1, 3, 5):
 	05
 	00 see ora of 0e and 0c, store to 0e and store value of 0e ANDed with $7f to 0c
 	00 see 0d, store to 0d
---> sp
-```
-```
-jmp b20e
-```
-```
-(47) and ac/yr
-	pointer to the data element
-```
-Note:
+    --> sp
+
 	ora of 0c and 0e
 		$00, should be zero to address data element
 	0d
-		$ff if string
-		$00 if numberic
-
-
-
-
+		$ff for string
+		$00 for numeric
+```
+```
+bXX or jmp b20e
+```
+```
+(47)
+	pointer to the data element
+(ac/yr)
+	same as (47)
+```
