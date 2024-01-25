@@ -124,10 +124,10 @@ stack
     --> sp
 ```
 ```
-bXX or jmp b261
+jmp b261
 ```
 
-### Locate or create array, step 17, create array
+### Locate or create array, create array case
 
 ```
 45/64
@@ -156,10 +156,10 @@ stack for array of (1, 3, 5):
 		$00 if numberic
 ```
 ```
-bXX or jmp b20e
+jmp b20e
 ```
 
-### Locate or create array, step 17, locate existing array and address data element
+### Locate or create array, locate existing array and address data element case
 
 ```
 45/64
@@ -187,7 +187,7 @@ stack for array of (1, 3, 5):
 		$00 for numeric
 ```
 ```
-bXX or jmp b20e
+jmp b20e
 ```
 ```
 (47)
