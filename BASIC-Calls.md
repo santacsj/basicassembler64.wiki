@@ -70,12 +70,12 @@ jsr b6db
 jsr ab1e
 ```
 
-### Allocate and assign string, LET
+### Allocate and assign string variable, LET
 
 * allocate space for string pointed by (64) in active string area
-* copy string pointed by (64) to active string area
-* deallocate 1 temporary string descriptor
-* set string descriptor pointed by (49)
+* copy string pointed by (64) to allocated space in active string area
+* calls $b6db to deallocate a temporary string descriptor
+* point string descriptor pointed by (49) to allocated space in active string area
 
 ```
 (64)
@@ -87,52 +87,47 @@ jsr ab1e
 jsr aa52
 ```
 
-Note:
-calls $b6db to deallocate a tmp string desc
-
 ## Arrays
 
 ### Create array
 
+Never JSR to this routine as it pushes the return address on top of the dimension data and causes a OOME.
+It ends with an RTS if 0c is not zero (our case) so if you want it to return to a specific location push the return address
+on the stack before the dimensions and jmp to the routine. e.g. to RTS to C00F push C0, then 0E (0F - 1).
+
 ```
-45/6
+45/64
 	variable name
 0b
 	number of dimensions
 0c
-	$40, bit 6 set for DIM explicit array creation
-		bit 6 clear for implicit array creation
+	$40, bit 6 set for explicit array creation aka DIM
+	$00, bit 6 clear for implicit array creation
 (5f)
-	pointer to start of memory area for array descriptor
-		this should be end of arraytab if creating new, (31)
+	pointer to start of memory area for array descriptor,
+        this should be equal to (31), the end of arraytab, when creating new
 stack
---> sp
-	00 low byte of last dimension
-	00 high byte of last dimension
-	...
-	00 low byte of first dimension
-	00 high byte of first dimension
-	00 low byte - 1 of RTS address
 	00 high byte of RTS address
+	00 low byte of RTS address - 1
+	00 high byte of first dimension
+	00 low byte of first dimension
+	00 high byte of RTS address
+	00 low byte - 1 of RTS address
+	...
+	00 high byte of last dimension
+	00 low byte of last dimension
+    --> sp 
 
-	e.g. for (3) and RTS to C00F this is
-	sp ->
-		03
-		00
-		0E
-		C0
+	e.g. for an array of (3) and RTS to C00F this is
+	C0
+	0E
+	00
+	03
+    --> sp
 ```
 ```
 branch or jmp b261
 ```
-Note:
-	Never JSR to this routine as it pushes the return address
-	on top of the dimension data and causes a crash
-
-	It ends with an RTS if 0c is not zero (our case)
-	so if you want it to return to a specifi location
-	push the return address on the stack before the dimensions
-	and jmp to the routine. e.g. to RTS to C00F push C0, then 0E (0F - 1)
 
 ### Locate or create array, step 17, create array
 
