@@ -124,7 +124,7 @@ stack
     --> sp
 ```
 ```
-branch or jmp b261
+bXX or jmp b261
 ```
 
 ### Locate or create array, step 17, create array
@@ -156,7 +156,7 @@ stack for array of (1, 3, 5):
 		$00 if numberic
 ```
 ```
-jmp b20e
+bXX or jmp b20e
 ```
 
 ### Locate or create array, step 17, locate existing array and address data element
