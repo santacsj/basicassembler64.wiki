@@ -192,6 +192,6 @@ jmp b20e
 ```
 (47)
 	pointer to the data element
-(ac/yr)
+(yr/ac)
 	same as (47)
 ```
