@@ -62,6 +62,8 @@ jsr b6db
 
 ### Print zero terminated string, STROUT
 
+Not the best, as it allocates string descriptors in the BASIC variable area.
+
 ```
 (ac/yr)
  	pointer to a zero terminated string
@@ -69,6 +71,19 @@ jsr b6db
 ```
 jsr ab1e
 ```
+
+### Print string
+
+```
+$22/23
+ 	pointer to string
+ac
+        string length
+```
+```
+jsr ab24
+```
+
 
 ### Allocate and assign string variable, LET
 
